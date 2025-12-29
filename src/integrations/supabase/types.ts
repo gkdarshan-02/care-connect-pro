@@ -14,7 +14,194 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      appointments: {
+        Row: {
+          appointment_date: string
+          appointment_time: string
+          created_at: string
+          estimated_price: number | null
+          hospital: string
+          id: string
+          notes: string | null
+          procedure_type: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          appointment_date: string
+          appointment_time: string
+          created_at?: string
+          estimated_price?: number | null
+          hospital: string
+          id?: string
+          notes?: string | null
+          procedure_type: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          appointment_date?: string
+          appointment_time?: string
+          created_at?: string
+          estimated_price?: number | null
+          hospital?: string
+          id?: string
+          notes?: string | null
+          procedure_type?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      bookings: {
+        Row: {
+          booking_date: string
+          created_at: string
+          hours: number
+          id: string
+          medical_condition: string | null
+          notes: string | null
+          nurse_id: string | null
+          prescription_url: string | null
+          start_time: string
+          status: string
+          total_amount: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          booking_date: string
+          created_at?: string
+          hours?: number
+          id?: string
+          medical_condition?: string | null
+          notes?: string | null
+          nurse_id?: string | null
+          prescription_url?: string | null
+          start_time: string
+          status?: string
+          total_amount: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          booking_date?: string
+          created_at?: string
+          hours?: number
+          id?: string
+          medical_condition?: string | null
+          notes?: string | null
+          nurse_id?: string | null
+          prescription_url?: string | null
+          start_time?: string
+          status?: string
+          total_amount?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bookings_nurse_id_fkey"
+            columns: ["nurse_id"]
+            isOneToOne: false
+            referencedRelation: "nurses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      nurses: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          created_at: string
+          experience_years: number
+          hospital: string
+          hourly_rate: number
+          id: string
+          is_available: boolean | null
+          name: string
+          rating: number | null
+          reviews_count: number | null
+          skills: string[] | null
+          specialty: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          experience_years?: number
+          hospital: string
+          hourly_rate: number
+          id?: string
+          is_available?: boolean | null
+          name: string
+          rating?: number | null
+          reviews_count?: number | null
+          skills?: string[] | null
+          specialty: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          experience_years?: number
+          hospital?: string
+          hourly_rate?: number
+          id?: string
+          is_available?: boolean | null
+          name?: string
+          rating?: number | null
+          reviews_count?: number | null
+          skills?: string[] | null
+          specialty?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          address: string | null
+          created_at: string
+          date_of_birth: string | null
+          emergency_contact: string | null
+          full_name: string | null
+          id: string
+          medical_conditions: string | null
+          phone: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          address?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          emergency_contact?: string | null
+          full_name?: string | null
+          id?: string
+          medical_conditions?: string | null
+          phone?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          address?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          emergency_contact?: string | null
+          full_name?: string | null
+          id?: string
+          medical_conditions?: string | null
+          phone?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

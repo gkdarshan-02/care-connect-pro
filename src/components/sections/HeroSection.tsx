@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Shield, Clock, Award } from "lucide-react";
 
@@ -35,12 +36,14 @@ const HeroSection = () => {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16 animate-slide-up" style={{ animationDelay: "0.2s" }}>
-            <Button variant="heroOutline" size="lg" className="gap-2 text-lg">
-              Book a Nurse
-              <ArrowRight className="w-5 h-5" />
+            <Button asChild variant="heroOutline" size="lg" className="gap-2 text-lg">
+              <Link to="/auth">
+                Book a Nurse
+                <ArrowRight className="w-5 h-5" />
+              </Link>
             </Button>
-            <Button variant="heroOutline" size="lg">
-              Schedule Appointment
+            <Button asChild variant="heroOutline" size="lg">
+              <Link to="/auth">Schedule Appointment</Link>
             </Button>
           </div>
 
